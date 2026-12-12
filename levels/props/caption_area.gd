@@ -45,56 +45,56 @@ func _process(delta: float) -> void:
 func set_caption(caption, time):
     if UIGlobal.captions:
         # Totally didn't steal this from UI, what are you talking about?
-		$Caption.show()
-	
-	$Caption.text = caption
-	$Caption/Timer.start(time)
-	await $Caption/Timer.timeout
-	$Caption.hide()
-	return true
+        $Caption.show()
+    
+    $Caption.text = caption
+    $Caption/Timer.start(time)
+    await $Caption/Timer.timeout
+    $Caption.hide()
+    return true
 
 
 func hide_caption():
-	$Caption.hide()
+    $Caption.hide()
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.name == "Player":
-		if has_left:
-			return
-		current.emit(self.name)
-		
-		$VoicePlayer.stream = voice_line
-		$VoicePlayer.play()
-		
-		for i in captions.size():
-			if has_left:
-				$VoicePlayer.stop()
-				break
-			await set_caption(captions[i], timers[i])
-			
-			# Cue for the fourth wall to break in the first level.
-			if captions[i].ends_with(". "):
-				fourth_wall_break.emit()
-		
-		final_say = true
-		
-		if remove_cue:
-			remove.emit(remove_cue)
+    if body.name == "Player":
+        if has_left:
+            return
+        current.emit(self.name)
+        
+        $VoicePlayer.stream = voice_line
+        $VoicePlayer.play()
+        
+        for i in captions.size():
+            if has_left:
+                $VoicePlayer.stop()
+                break
+            await set_caption(captions[i], timers[i])
+            
+            # Cue for the fourth wall to break in the first level.
+            if captions[i].ends_with(". "):
+                fourth_wall_break.emit()
+        
+        final_say = true
+        
+        if remove_cue:
+            remove.emit(remove_cue)
 
 
 func _on_body_exited(body: Node3D) -> void:
-	if body.name == "Player":
-		$Caption.hide()
-		has_left = true
-		
-		if exit_voice_line:
-			$VoicePlayer.stream = exit_voice_line
-			$VoicePlayer.play()
-		
-		if final_say:
-			$VoicePlayer.stop()
-			return
-		for i in exit_captions.size():
-			await set_caption(exit_captions[i], exit_timers[i])
-		final_say = true
+    if body.name == "Player":
+        $Caption.hide()
+        has_left = true
+        
+        if exit_voice_line:
+            $VoicePlayer.stream = exit_voice_line
+            $VoicePlayer.play()
+        
+        if final_say:
+            $VoicePlayer.stop()
+            return
+        for i in exit_captions.size():
+            await set_caption(exit_captions[i], exit_timers[i])
+        final_say = true

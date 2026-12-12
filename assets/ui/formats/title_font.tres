@@ -1,4 +1,4 @@
-[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://caqkegux4ir4j"]
+[gd_resource type="LabelSettings" format=3 uid="uid://caqkegux4ir4j"]
 
 [sub_resource type="SystemFont" id="SystemFont_ue1k4"]
 font_names = PackedStringArray("Cascadia Code")
