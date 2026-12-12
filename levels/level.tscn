@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://b86byluqqnp2y"]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_15nt6"]
+[ext_resource type="MeshLibrary" uid="uid://3prg08jo41vi" path="res://levels/level_mesh_library.tres" id="1_nm1p4"]
+[ext_resource type="PhysicsMaterial" uid="uid://c1kaivigqirce" path="res://assets/world/materials/room_physics_material.tres" id="2_axbtx"]
+[ext_resource type="PackedScene" uid="uid://bfjp0kcoad8he" path="res://player/player.tscn" id="3_e0h4j"]
+[ext_resource type="PackedScene" uid="uid://db6qxxblj5eqd" path="res://levels/props/portal.tscn" id="5_gfuso"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_py7oj"]
+size = Vector3(53.9246, 65, 44.2263)
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1_15nt6")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_nm1p4")
+physics_material = ExtResource("2_axbtx")
+cell_size = Vector3(8, 8, 8)
+metadata/_editor_floor_ = Vector3(0, -2, 0)
+
+[node name="AudioCues" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_e0h4j")]
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+
+[node name="Killbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Killbox"]
+shape = SubResource("BoxShape3D_py7oj")
+
+[node name="OneWayDoors" type="Node3D" parent="."]
+
+[node name="ButtonDoors" type="Node3D" parent="."]
+
+[node name="BoxSpawns" type="Node3D" parent="."]
+
+[node name="EnforcedGravityZones" type="Node3D" parent="."]
+
+[node name="DeathZones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Portal" parent="." instance=ExtResource("5_gfuso")]
+
+[connection signal="body_exited" from="Killbox" to="." method="_on_killbox_body_exited"]

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch18erccn1puj"]
+
+[ext_resource type="ArrayMesh" uid="uid://b0px1n505ork2" path="res://assets/world/models/arrow.obj" id="1_geg3q"]
+[ext_resource type="Material" uid="uid://cal787snn1ixr" path="res://assets/world/materials/box_spawn.tres" id="2_5vs83"]
+
+[node name="Arrow" type="PathFollow3D"]
+loop = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2, 0, -1.74846e-08, 0, 0.2, 0, 1.74846e-08, 0, -0.2, 0, 0, 0)
+mesh = ExtResource("1_geg3q")
+surface_material_override/0 = ExtResource("2_5vs83")

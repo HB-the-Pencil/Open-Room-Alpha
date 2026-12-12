@@ -1,0 +1,135 @@
+[gd_scene load_steps=12 format=3 uid="uid://bfjp0kcoad8he"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_mkhdf"]
+[ext_resource type="Material" uid="uid://coy5hc138tby0" path="res://assets/world/materials/orbit.tres" id="2_mih73"]
+[ext_resource type="PackedScene" uid="uid://bie7om5mlbjso" path="res://player/player_ui.tscn" id="2_tqe0c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xx8k5"]
+radius = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lvkvl"]
+radius = 0.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j0jo6"]
+radius = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oib67"]
+material = ExtResource("2_mih73")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 3.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_g7bys"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orbit:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dw1rw"]
+resource_name = "loop"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orbit:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vyqdh"]
+_data = {
+"RESET": SubResource("Animation_g7bys"),
+"loop": SubResource("Animation_dw1rw")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_no4hd"]
+radius = 0.35
+
+[node name="Player" type="RigidBody3D"]
+process_mode = 1
+gravity_scale = 1.5
+can_sleep = false
+lock_rotation = true
+continuous_cd = true
+linear_damp = 1.0
+script = ExtResource("1_mkhdf")
+
+[node name="PlayerGrav" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0)
+gravity_space_override = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerGrav"]
+shape = SubResource("CapsuleShape3D_xx8k5")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_lvkvl")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_j0jo6")
+
+[node name="Orbit" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_oib67")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Orbit"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_vyqdh")
+}
+autoplay = "loop"
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Cam" type="Node3D" parent="Head"]
+
+[node name="Camera3D" type="Camera3D" parent="Head/Cam"]
+fov = 70.0
+
+[node name="BoxRay" type="RayCast3D" parent="Head/Cam/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.5)
+target_position = Vector3(0, -1.75, 0)
+
+[node name="BoxHold" type="Marker3D" parent="Head/Cam/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+
+[node name="FloorCollide" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCollide"]
+shape = SubResource("SphereShape3D_no4hd")
+
+[node name="PlayerUI" parent="." instance=ExtResource("2_tqe0c")]
+
+[node name="GravPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1)
+
+[node name="JumpPlayer" type="AudioStreamPlayer3D" parent="."]
+
+[node name="LandPlayer" type="AudioStreamPlayer3D" parent="."]
+
+[node name="GrabPlayer" type="AudioStreamPlayer3D" parent="."]
+
+[node name="MiscPlayer" type="AudioStreamPlayer3D" parent="."]
+
+[connection signal="color_change" from="." to="PlayerUI" method="_on_player_color_change"]
+[connection signal="gravity_changed" from="." to="PlayerUI" method="_on_gravity_changed"]
+[connection signal="body_entered" from="FloorCollide" to="." method="_on_floor_collide_body_entered"]
+[connection signal="body_exited" from="FloorCollide" to="." method="_on_floor_collide_body_exited"]
+[connection signal="unpausing" from="PlayerUI" to="." method="_on_player_ui_unpausing"]

@@ -1,0 +1,147 @@
+[gd_scene load_steps=21 format=3 uid="uid://4cbn70tg7hla"]
+
+[ext_resource type="ArrayMesh" uid="uid://bdyfpxliu054o" path="res://assets/world/models/first_room.obj" id="1_6cbvn"]
+[ext_resource type="Script" path="res://levels/title.gd" id="1_lhane"]
+[ext_resource type="Material" uid="uid://ctu7kknlfvaw7" path="res://assets/world/materials/room_material.tres" id="2_8oaq1"]
+[ext_resource type="PackedScene" uid="uid://iytcuevjl8u3" path="res://levels/levels/level01.tscn" id="2_at2r7"]
+[ext_resource type="ArrayMesh" uid="uid://dssmag8aofc2l" path="res://assets/world/models/tunnel.obj" id="3_x0ebq"]
+[ext_resource type="PackedScene" uid="uid://d0dib8pk71ymk" path="res://levels/props/box_spawn.tscn" id="4_fd8fy"]
+[ext_resource type="Texture2D" uid="uid://bmrjcr4uyatvf" path="res://assets/world/textures/box_spawn.png" id="5_7q3o0"]
+[ext_resource type="PackedScene" uid="uid://cogijqvhcjeov" path="res://levels/props/button_door.tscn" id="5_pc5g8"]
+[ext_resource type="PackedScene" uid="uid://bsf3etqcvfw2c" path="res://assets/world/models/doll.glb" id="6_y0hij"]
+[ext_resource type="LabelSettings" uid="uid://caqkegux4ir4j" path="res://assets/ui/formats/title_font.tres" id="7_fr41u"]
+[ext_resource type="SystemFont" uid="uid://dh5jp7fcd62yx" path="res://assets/ui/formats/button_font.tres" id="8_du8th"]
+[ext_resource type="StyleBox" uid="uid://bhhj8yxd2a2yf" path="res://assets/ui/formats/button_hover_press.tres" id="9_y35tp"]
+[ext_resource type="StyleBox" uid="uid://2tc5ojvui81t" path="res://assets/ui/formats/button_hover.tres" id="10_wiylm"]
+[ext_resource type="StyleBox" uid="uid://csalmtxs1u8wp" path="res://assets/ui/formats/button_press.tres" id="11_pkn5w"]
+[ext_resource type="StyleBox" uid="uid://bnojr5w2jqmrb" path="res://assets/ui/formats/button_normal.tres" id="12_sylfc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_epx4g"]
+points = PackedVector3Array(-0.75, -0.05, -0.75, -0.75, 0.05, -0.75, 0.75, -0.05, -0.75, -0.75, -0.05, 0.75, -0.75, 0.05, 0.75, 0.75, 0.05, -0.75, 0.75, -0.05, 0.75, 0.75, 0.05, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhc2m"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.501961)
+albedo_texture = ExtResource("5_7q3o0")
+uv1_scale = Vector3(0, 0.5, 0)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ia3q0"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_rhc2m")
+bottom_radius = 0.2
+height = 1.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_os06t"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pin4h"]
+next_pass = SubResource("StandardMaterial3D_os06t")
+shading_mode = 0
+albedo_color = Color(0.376471, 0.376471, 0.376471, 1)
+
+[node name="Title" type="Node"]
+script = ExtResource("1_lhane")
+first_level = ExtResource("2_at2r7")
+
+[node name="Background" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Background"]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Room" type="MeshInstance3D" parent="Background/SubViewport"]
+mesh = ExtResource("1_6cbvn")
+surface_material_override/0 = ExtResource("2_8oaq1")
+
+[node name="Hall" type="MeshInstance3D" parent="Background/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+mesh = ExtResource("3_x0ebq")
+surface_material_override/0 = ExtResource("2_8oaq1")
+
+[node name="BoxSpawn" parent="Background/SubViewport" instance=ExtResource("4_fd8fy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -4)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Background/SubViewport/BoxSpawn/SpawnPoint/SpawnPlate" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Background/SubViewport/BoxSpawn/SpawnPoint/SpawnPlate/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_epx4g")
+
+[node name="Funnel" parent="Background/SubViewport/BoxSpawn/SpawnPoint/RespawnArea" index="0"]
+mesh = SubResource("CylinderMesh_ia3q0")
+
+[node name="ButtonDoor" parent="Background/SubViewport" instance=ExtResource("5_pc5g8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Button" parent="Background/SubViewport/ButtonDoor" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 7)
+
+[node name="Camera3D" type="Camera3D" parent="Background/SubViewport"]
+transform = Transform3D(-0.866025, -0.0868241, 0.492404, 0, 0.984808, 0.173648, -0.5, 0.150384, -0.852868, 8, 4, -9)
+fov = 60.0
+
+[node name="Doll" parent="Background/SubViewport" instance=ExtResource("6_y0hij")]
+transform = Transform3D(0.141421, 0, -0.141421, 0, 0.2, 0, 0.141421, 0, 0.141421, 8.7, 1, -9.7)
+
+[node name="Mesh_Mesh_head_geo_001_lambert2SG_001" parent="Background/SubViewport/Doll/Node" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pin4h")
+
+[node name="BackgroundMask" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.627451, 0.627451, 0.627451, 0.627451)
+
+[node name="Title" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.16
+anchor_top = 0.19
+anchor_right = 0.425
+anchor_bottom = 0.3
+text = "Open Room"
+label_settings = ExtResource("7_fr41u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGame" type="Button" parent="."]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.275
+anchor_top = 0.7
+anchor_right = 0.425
+anchor_bottom = 0.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("8_du8th")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/hover_pressed = ExtResource("9_y35tp")
+theme_override_styles/hover = ExtResource("10_wiylm")
+theme_override_styles/pressed = ExtResource("11_pkn5w")
+theme_override_styles/normal = ExtResource("12_sylfc")
+text = "New Game"
+
+[connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
+
+[editable path="Background/SubViewport/BoxSpawn"]
+[editable path="Background/SubViewport/ButtonDoor"]
+[editable path="Background/SubViewport/Doll"]

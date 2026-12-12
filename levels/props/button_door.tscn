@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://cogijqvhcjeov"]
+
+[ext_resource type="Material" uid="uid://ddrun2qttntv6" path="res://assets/world/materials/metal_material.tres" id="1_1qifx"]
+[ext_resource type="Script" path="res://levels/props/button_door.gd" id="1_mmpkw"]
+[ext_resource type="Material" uid="uid://dxyh4q0hrmb8w" path="res://assets/world/materials/button_panel.tres" id="2_ghq4w"]
+[ext_resource type="ArrayMesh" uid="uid://6em2n3bcy7tj" path="res://assets/world/models/wall.obj" id="3_2kxpt"]
+[ext_resource type="Material" uid="uid://dsp7os6cxj1c4" path="res://assets/world/materials/door_material.tres" id="4_an8ws"]
+[ext_resource type="Texture2D" uid="uid://cxg6y3rlr4rgu" path="res://assets/world/textures/door_indicators.png" id="4_x17xr"]
+[ext_resource type="Texture2D" uid="uid://cm252d3sm5fx" path="res://assets/world/textures/door_texture.png" id="5_f7wtp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_87igx"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g8vm1"]
+material = ExtResource("1_1qifx")
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jkmex"]
+material = ExtResource("2_ghq4w")
+size = Vector3(1.5, 0.1, 1.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ijtrs"]
+bounce = 0.2
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_54tiy"]
+custom_solver_bias = 1.0
+margin = 0.01
+points = PackedVector3Array(-3, 8, 4, -4, 8, 4, -3, 0, 4, -3, 8, -4, -4, 8, -4, -4, -8.88178e-16, 4, -3, 0, -4, -4, -8.88178e-16, -4)
+
+[node name="ButtonDoor" type="Node3D"]
+script = ExtResource("1_mmpkw")
+
+[node name="Button" type="Area3D" parent="."]
+collision_layer = 3
+
+[node name="ButtonCollide" type="CollisionShape3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_87igx")
+
+[node name="ButtonPlate" type="MeshInstance3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_g8vm1")
+
+[node name="ButtonPanel" type="MeshInstance3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_jkmex")
+
+[node name="PairLight" type="Sprite3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.201, 0)
+axis = 1
+texture = ExtResource("4_x17xr")
+hframes = 4
+
+[node name="DoorPos" type="Node3D" parent="."]
+
+[node name="Door" type="MeshInstance3D" parent="DoorPos"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+mesh = ExtResource("3_2kxpt")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("4_an8ws")
+
+[node name="DoorFront" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, 0)
+pixel_size = 0.004
+axis = 0
+transparent = false
+texture_filter = 0
+texture = ExtResource("5_f7wtp")
+
+[node name="DoorBack" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.001, 4, 0)
+pixel_size = 0.004
+axis = 0
+transparent = false
+texture_filter = 0
+texture = ExtResource("5_f7wtp")
+
+[node name="PairLightFront" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.999, 5.22, 0.04)
+axis = 0
+texture = ExtResource("4_x17xr")
+hframes = 4
+
+[node name="PairLightBack" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.002, 5.22, 0.04)
+axis = 0
+texture = ExtResource("4_x17xr")
+hframes = 4
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorPos"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_ijtrs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPos/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_54tiy")
+
+[connection signal="body_entered" from="Button" to="." method="_on_button_body_entered"]
+[connection signal="body_exited" from="Button" to="." method="_on_button_body_exited"]

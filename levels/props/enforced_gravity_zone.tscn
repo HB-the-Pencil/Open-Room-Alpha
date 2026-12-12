@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3 uid="uid://bvqwx45p7qn46"]
+
+[ext_resource type="Script" path="res://levels/props/enforced_gravity_zone.gd" id="1_u6yiq"]
+[ext_resource type="Material" uid="uid://de7b7af5xcav" path="res://assets/world/materials/down_zone.tres" id="2_neqx3"]
+[ext_resource type="Curve" uid="uid://bgxx4cyn3yw8t" path="res://assets/ui/formats/smooth_curve_in_out.tres" id="3_rlu8g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0snj1"]
+material = ExtResource("2_neqx3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qg1mg"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_ihjuh"]
+curve = ExtResource("3_rlu8g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pni8i"]
+emission_shape_scale = Vector3(0.5, 0.5, 0.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, -1, 0)
+scale_curve = SubResource("CurveTexture_ihjuh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqudn"]
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ysb85"]
+material = SubResource("StandardMaterial3D_dqudn")
+radius = 0.025
+height = 0.05
+radial_segments = 8
+rings = 4
+
+[node name="EnforcedGravityZone" type="Node3D"]
+script = ExtResource("1_u6yiq")
+
+[node name="GravArea" type="Area3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="GravArea"]
+mesh = SubResource("BoxMesh_0snj1")
+
+[node name="Collider" type="CollisionShape3D" parent="GravArea"]
+shape = SubResource("BoxShape3D_qg1mg")
+
+[node name="Particles" type="GPUParticles3D" parent="GravArea"]
+amount = 10
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_pni8i")
+draw_pass_1 = SubResource("SphereMesh_ysb85")
+
+[connection signal="body_entered" from="GravArea" to="." method="_on_grav_area_body_entered"]

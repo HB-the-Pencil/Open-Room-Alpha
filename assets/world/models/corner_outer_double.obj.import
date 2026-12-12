@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bt01g4tmwxwr3"
+path="res://.godot/imported/corner_outer_double.obj-50d2cac1c1c1dc96a964d0145e7af2cb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/corner_outer_double.obj-50d2cac1c1c1dc96a964d0145e7af2cb.mesh"]
+
+source_file="res://assets/world/models/corner_outer_double.obj"
+dest_files=["res://.godot/imported/corner_outer_double.obj-50d2cac1c1c1dc96a964d0145e7af2cb.mesh", "res://.godot/imported/corner_outer_double.obj-50d2cac1c1c1dc96a964d0145e7af2cb.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

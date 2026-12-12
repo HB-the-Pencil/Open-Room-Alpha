@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3rnf2e2gm45h"
+path="res://.godot/imported/hall_ceiling.obj-dc7fb9842c8d76c5d09e19511d485cec.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hall_ceiling.obj-dc7fb9842c8d76c5d09e19511d485cec.mesh"]
+
+source_file="res://assets/world/models/hall_ceiling.obj"
+dest_files=["res://.godot/imported/hall_ceiling.obj-dc7fb9842c8d76c5d09e19511d485cec.mesh", "res://.godot/imported/hall_ceiling.obj-dc7fb9842c8d76c5d09e19511d485cec.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

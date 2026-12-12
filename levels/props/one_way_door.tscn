@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://l7xfugmy7hvq"]
+
+[ext_resource type="Script" path="res://levels/props/one_way_door.gd" id="1_o8hp4"]
+[ext_resource type="ArrayMesh" uid="uid://6em2n3bcy7tj" path="res://assets/world/models/wall.obj" id="2_panmn"]
+[ext_resource type="Material" uid="uid://dsp7os6cxj1c4" path="res://assets/world/materials/door_material.tres" id="3_yv4n6"]
+[ext_resource type="Texture2D" uid="uid://cm252d3sm5fx" path="res://assets/world/textures/door_texture.png" id="4_4gqeu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vyqqy"]
+bounce = 0.2
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ut0b"]
+custom_solver_bias = 1.0
+margin = 0.01
+points = PackedVector3Array(-3, 8, 4, -4, 8, 4, -3, 0, 4, -3, 8, -4, -4, 8, -4, -4, -8.88178e-16, 4, -3, 0, -4, -4, -8.88178e-16, -4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xl3hv"]
+size = Vector3(2, 6, 6)
+
+[node name="OneWayDoor" type="Node3D"]
+script = ExtResource("1_o8hp4")
+
+[node name="DoorPos" type="Node3D" parent="."]
+
+[node name="Door" type="MeshInstance3D" parent="DoorPos"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 8, 0)
+mesh = ExtResource("2_panmn")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("3_yv4n6")
+
+[node name="DoorFront" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, 0)
+pixel_size = 0.004
+axis = 0
+transparent = false
+texture_filter = 0
+texture = ExtResource("4_4gqeu")
+
+[node name="DoorBack" type="Sprite3D" parent="DoorPos/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.001, 4, 0)
+pixel_size = 0.004
+axis = 0
+transparent = false
+texture_filter = 0
+texture = ExtResource("4_4gqeu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorPos"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 8, 0)
+physics_material_override = SubResource("PhysicsMaterial_vyqqy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPos/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_0ut0b")
+
+[node name="DoorTrigger" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 0)
+shape = SubResource("BoxShape3D_xl3hv")
+
+[connection signal="body_entered" from="DoorTrigger" to="." method="_on_door_trigger_body_entered"]

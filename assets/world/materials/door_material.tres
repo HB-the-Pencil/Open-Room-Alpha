@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dsp7os6cxj1c4"]
+
+[ext_resource type="Texture2D" uid="uid://cm252d3sm5fx" path="res://assets/world/textures/door_texture.png" id="1_tmium"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(0.282353, 0.282353, 0.270588, 1)
+detail_mask = ExtResource("1_tmium")

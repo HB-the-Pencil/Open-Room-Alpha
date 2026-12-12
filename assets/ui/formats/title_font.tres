@@ -1,0 +1,12 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://caqkegux4ir4j"]
+
+[sub_resource type="SystemFont" id="SystemFont_ue1k4"]
+font_names = PackedStringArray("Cascadia Code")
+font_italic = true
+subpixel_positioning = 0
+
+[resource]
+font = SubResource("SystemFont_ue1k4")
+font_size = 84
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)

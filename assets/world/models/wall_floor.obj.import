@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b03p8m1kno2ld"
+path="res://.godot/imported/wall_floor.obj-ac0254f2a5036180620a19b375ec360a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/wall_floor.obj-ac0254f2a5036180620a19b375ec360a.mesh"]
+
+source_file="res://assets/world/models/wall_floor.obj"
+dest_files=["res://.godot/imported/wall_floor.obj-ac0254f2a5036180620a19b375ec360a.mesh", "res://.godot/imported/wall_floor.obj-ac0254f2a5036180620a19b375ec360a.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bw67l1xranjej"
+path="res://.godot/imported/jump_tutorial.obj-c3ca8c98f057b88b2aee926978d2ca41.mesh"
+
+[deps]
+
+files=["res://.godot/imported/jump_tutorial.obj-c3ca8c98f057b88b2aee926978d2ca41.mesh"]
+
+source_file="res://assets/world/models/jump_tutorial.obj"
+dest_files=["res://.godot/imported/jump_tutorial.obj-c3ca8c98f057b88b2aee926978d2ca41.mesh", "res://.godot/imported/jump_tutorial.obj-c3ca8c98f057b88b2aee926978d2ca41.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

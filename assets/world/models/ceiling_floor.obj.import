@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c6rrr6wvcngmd"
+path="res://.godot/imported/ceiling_floor.obj-b538a6f8506af69fe831fef685aa3916.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ceiling_floor.obj-b538a6f8506af69fe831fef685aa3916.mesh"]
+
+source_file="res://assets/world/models/ceiling_floor.obj"
+dest_files=["res://.godot/imported/ceiling_floor.obj-b538a6f8506af69fe831fef685aa3916.mesh", "res://.godot/imported/ceiling_floor.obj-b538a6f8506af69fe831fef685aa3916.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

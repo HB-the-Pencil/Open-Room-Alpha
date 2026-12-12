@@ -1,0 +1,122 @@
+[gd_scene load_steps=16 format=3 uid="uid://d0dib8pk71ymk"]
+
+[ext_resource type="Script" path="res://levels/props/box_spawn.gd" id="1_e7soo"]
+[ext_resource type="Material" uid="uid://cal787snn1ixr" path="res://assets/world/materials/box_spawn.tres" id="1_h7y8d"]
+[ext_resource type="Material" uid="uid://coy5hc138tby0" path="res://assets/world/materials/orbit.tres" id="3_7lgbu"]
+[ext_resource type="Script" path="res://levels/props/box.gd" id="3_l07d1"]
+[ext_resource type="Material" uid="uid://clnotrocxm4oc" path="res://assets/world/materials/box_material.tres" id="4_616mw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4j72g"]
+material = ExtResource("1_h7y8d")
+size = Vector3(1.5, 0.1, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mu2vf"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u5l8r"]
+resource_local_to_scene = true
+material = ExtResource("3_7lgbu")
+bottom_radius = 0.2
+height = 1.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_ageb5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RespawnArea/Funnel:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rioun"]
+resource_name = "loop"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RespawnArea/Funnel:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjvgh"]
+_data = {
+"RESET": SubResource("Animation_ageb5"),
+"loop": SubResource("Animation_rioun")
+}
+
+[sub_resource type="BoxMesh" id="BoxMesh_7j53f"]
+material = ExtResource("4_616mw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_psqxq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xi3dr"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vx7as"]
+size = Vector3(1.1, 1.1, 1.1)
+
+[node name="BoxSpawn" type="Node3D"]
+script = ExtResource("1_e7soo")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+
+[node name="SpawnPlate" type="MeshInstance3D" parent="SpawnPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+mesh = SubResource("BoxMesh_4j72g")
+
+[node name="RespawnArea" type="ShapeCast3D" parent="SpawnPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_mu2vf")
+target_position = Vector3(0, 0, 0)
+max_results = 1
+
+[node name="Funnel" type="MeshInstance3D" parent="SpawnPoint/RespawnArea"]
+mesh = SubResource("CylinderMesh_u5l8r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpawnPoint"]
+libraries = {
+"": SubResource("AnimationLibrary_rjvgh")
+}
+autoplay = "loop"
+
+[node name="Box" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+script = ExtResource("3_l07d1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box"]
+mesh = SubResource("BoxMesh_7j53f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box"]
+shape = SubResource("BoxShape3D_psqxq")
+
+[node name="GravArea" type="Area3D" parent="Box"]
+gravity_space_override = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/GravArea"]
+shape = SubResource("BoxShape3D_xi3dr")
+
+[node name="NoiseCollider" type="Area3D" parent="Box"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/NoiseCollider"]
+shape = SubResource("BoxShape3D_vx7as")
+
+[node name="BangNoisePlayer" type="AudioStreamPlayer3D" parent="Box"]
+
+[connection signal="respawn_box" from="Box" to="." method="reset"]
+[connection signal="body_entered" from="Box/NoiseCollider" to="." method="_on_box_noise_collider_body_entered"]

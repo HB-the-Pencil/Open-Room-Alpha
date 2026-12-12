@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bkew71q66vfu1"
+path="res://.godot/imported/corner_ceiling_floor.obj-694366e235f6ff7ca5b01b0c3fd5cf2f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/corner_ceiling_floor.obj-694366e235f6ff7ca5b01b0c3fd5cf2f.mesh"]
+
+source_file="res://assets/world/models/corner_ceiling_floor.obj"
+dest_files=["res://.godot/imported/corner_ceiling_floor.obj-694366e235f6ff7ca5b01b0c3fd5cf2f.mesh", "res://.godot/imported/corner_ceiling_floor.obj-694366e235f6ff7ca5b01b0c3fd5cf2f.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

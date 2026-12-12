@@ -1,0 +1,486 @@
+[gd_scene load_steps=34 format=3 uid="uid://bie7om5mlbjso"]
+
+[ext_resource type="Script" path="res://player/player_ui.gd" id="1_p6aiy"]
+[ext_resource type="ArrayMesh" uid="uid://b0px1n505ork2" path="res://assets/world/models/arrow.obj" id="2_2itlu"]
+[ext_resource type="Texture2D" uid="uid://bb6x231wfn8e5" path="res://assets/world/textures/crosshair.png" id="3_28voe"]
+[ext_resource type="Material" uid="uid://owct5n4odviy" path="res://assets/world/materials/right.tres" id="3_vgu8b"]
+[ext_resource type="Material" uid="uid://bpouw7ianraa" path="res://assets/world/materials/left.tres" id="4_a6ga5"]
+[ext_resource type="Material" uid="uid://bsslvppb4kirq" path="res://assets/world/materials/backward.tres" id="5_mkjth"]
+[ext_resource type="Material" uid="uid://ceghsn5seg472" path="res://assets/world/materials/forward.tres" id="6_r7cqx"]
+[ext_resource type="Material" uid="uid://djv5e7p42sed5" path="res://assets/world/materials/up.tres" id="7_gjc1k"]
+[ext_resource type="Material" uid="uid://md0apgik4r1k" path="res://assets/world/materials/down.tres" id="8_aennb"]
+[ext_resource type="SystemFont" uid="uid://dh5jp7fcd62yx" path="res://assets/ui/formats/button_font.tres" id="10_jn1mx"]
+[ext_resource type="StyleBox" uid="uid://bhhj8yxd2a2yf" path="res://assets/ui/formats/button_hover_press.tres" id="10_ju2ao"]
+[ext_resource type="LabelSettings" uid="uid://caqkegux4ir4j" path="res://assets/ui/formats/title_font.tres" id="10_tikn3"]
+[ext_resource type="StyleBox" uid="uid://2tc5ojvui81t" path="res://assets/ui/formats/button_hover.tres" id="11_p8gwf"]
+[ext_resource type="StyleBox" uid="uid://csalmtxs1u8wp" path="res://assets/ui/formats/button_press.tres" id="12_7lpc2"]
+[ext_resource type="StyleBox" uid="uid://bnojr5w2jqmrb" path="res://assets/ui/formats/button_normal.tres" id="13_6h54f"]
+[ext_resource type="Texture2D" uid="uid://cbfg6a02jb60w" path="res://assets/ui/textures/toggle_on.png" id="15_3fgx0"]
+[ext_resource type="Texture2D" uid="uid://d3ebdbqqwyyxk" path="res://assets/ui/textures/toggle_off.png" id="16_xah0a"]
+[ext_resource type="Texture2D" uid="uid://bm42ak73us8gj" path="res://assets/ui/textures/grabber.png" id="17_nu02e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_saxov"]
+bg_color = Color(0.505344, 0.505344, 0.505344, 0.627451)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12549, 0.12549, 0.12549, 0.627451)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 4
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="SystemFont" id="SystemFont_i40xd"]
+font_names = PackedStringArray("Bahnschrift")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4wktt"]
+line_spacing = 4.0
+font = SubResource("SystemFont_i40xd")
+font_size = 30
+font_color = Color(0.815686, 0.815686, 0.815686, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjbr2"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.333333, 0.333333, 0.333333, 0.627451)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fx0a1"]
+material = SubResource("StandardMaterial3D_bjbr2")
+radius = 0.8
+height = 1.6
+
+[sub_resource type="Animation" id="Animation_4ac3r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crosshair:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crosshair:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crosshair:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.815686, 0.815686, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_q2b3g"]
+resource_name = "can_change"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crosshair:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crosshair:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5)]
+}
+
+[sub_resource type="Animation" id="Animation_tg1xl"]
+resource_name = "can_grab"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crosshair:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crosshair:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crosshair:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.815686, 0.815686, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_jmnoa"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crosshair:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crosshair:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sbxwb"]
+_data = {
+"RESET": SubResource("Animation_4ac3r"),
+"can_change": SubResource("Animation_q2b3g"),
+"can_grab": SubResource("Animation_tg1xl"),
+"default": SubResource("Animation_jmnoa")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54vjw"]
+bg_color = Color(0.627451, 0.627451, 0.627451, 0.627451)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 4
+expand_margin_left = 15.0
+expand_margin_top = 10.0
+expand_margin_right = 15.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mhywt"]
+font = ExtResource("10_jn1mx")
+font_size = 32
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soswk"]
+bg_color = Color(0.627451, 0.627451, 0.627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uikwh"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4tbi"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[node name="PlayerUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_p6aiy")
+
+[node name="SoundCaption" type="Label" parent="."]
+process_mode = 1
+texture_filter = 2
+anchors_preset = -1
+anchor_left = 0.42
+anchor_top = 0.9
+anchor_right = 0.58
+anchor_bottom = 0.94
+theme_override_styles/normal = SubResource("StyleBoxFlat_saxov")
+text = "Sound effect!"
+label_settings = SubResource("LabelSettings_4wktt")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Timer" type="Timer" parent="SoundCaption"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+process_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.196078)
+
+[node name="Compass" type="SubViewportContainer" parent="."]
+process_mode = 1
+anchors_preset = -1
+anchor_left = 0.889
+anchor_right = 1.0
+anchor_bottom = 0.198
+grow_horizontal = 0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Compass"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(213, 213)
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="Compass" type="Node3D" parent="Compass/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 998)
+
+[node name="CompassGuide" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+mesh = SubResource("SphereMesh_fx0a1")
+
+[node name="X+" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(-4.37114e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.37114e-09, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("3_vgu8b")
+
+[node name="X-" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(-4.37114e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.37114e-09, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("4_a6ga5")
+
+[node name="Z+" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(-0.1, 0, -8.74228e-09, 0, 0.1, 0, 8.74228e-09, 0, -0.1, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("5_mkjth")
+
+[node name="Z-" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("6_r7cqx")
+
+[node name="Y+" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(0.1, 0, 0, 0, -4.37114e-09, 0.1, 0, -0.1, -4.37114e-09, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("7_gjc1k")
+
+[node name="Y-" type="MeshInstance3D" parent="Compass/SubViewport/Compass"]
+transform = Transform3D(0.1, 0, 0, 0, -4.37114e-09, -0.1, 0, 0.1, -4.37114e-09, 0, 0, 0)
+mesh = ExtResource("2_2itlu")
+surface_material_override/0 = ExtResource("8_aennb")
+
+[node name="Camera3D" type="Camera3D" parent="Compass/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1000)
+
+[node name="Crosshair" type="Control" parent="."]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Sprite2D" parent="Crosshair"]
+modulate = Color(0, 0.815686, 0.815686, 0.8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_28voe")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Crosshair"]
+libraries = {
+"": SubResource("AnimationLibrary_sbxwb")
+}
+autoplay = "default"
+
+[node name="Message" type="Label" parent="."]
+process_mode = 1
+texture_filter = 2
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.2
+anchor_right = 0.7
+anchor_bottom = 0.3
+label_settings = ExtResource("10_tikn3")
+horizontal_alignment = 1
+
+[node name="Pause" type="Panel" parent="."]
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.35
+anchor_right = 0.6
+anchor_bottom = 0.85
+theme_override_styles/panel = SubResource("StyleBoxFlat_54vjw")
+
+[node name="PauseMenu" type="VBoxContainer" parent="Pause"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="UnpauseButton" type="Button" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("10_jn1mx")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover_pressed = ExtResource("10_ju2ao")
+theme_override_styles/hover = ExtResource("11_p8gwf")
+theme_override_styles/pressed = ExtResource("12_7lpc2")
+theme_override_styles/normal = ExtResource("13_6h54f")
+text = "Resume"
+
+[node name="Captions" type="CheckButton" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/icon_max_width = 70
+theme_override_fonts/font = ExtResource("10_jn1mx")
+theme_override_font_sizes/font_size = 32
+theme_override_icons/checked = ExtResource("15_3fgx0")
+theme_override_icons/unchecked = ExtResource("16_xah0a")
+button_pressed = true
+text = "Captions"
+
+[node name="SoundCaptions" type="CheckButton" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/icon_max_width = 70
+theme_override_fonts/font = ExtResource("10_jn1mx")
+theme_override_font_sizes/font_size = 32
+theme_override_icons/checked = ExtResource("15_3fgx0")
+theme_override_icons/unchecked = ExtResource("16_xah0a")
+button_pressed = true
+text = "Sound Captions"
+
+[node name="Compass" type="CheckButton" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/icon_max_width = 70
+theme_override_fonts/font = ExtResource("10_jn1mx")
+theme_override_font_sizes/font_size = 32
+theme_override_icons/checked = ExtResource("15_3fgx0")
+theme_override_icons/unchecked = ExtResource("16_xah0a")
+button_pressed = true
+text = "Compass"
+
+[node name="SensitivityLabel" type="Label" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+text = "Mouse Sensitivity"
+label_settings = SubResource("LabelSettings_mhywt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sensitivity" type="HSlider" parent="Pause/PauseMenu"]
+texture_filter = 2
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("17_nu02e")
+theme_override_icons/grabber_highlight = ExtResource("17_nu02e")
+theme_override_styles/slider = SubResource("StyleBoxFlat_soswk")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_uikwh")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_l4tbi")
+max_value = 450.0
+step = 5.0
+value = 300.0
+rounded = true
+scrollable = false
+
+[connection signal="pressed" from="Pause/PauseMenu/UnpauseButton" to="." method="unpause"]
+[connection signal="toggled" from="Pause/PauseMenu/Captions" to="." method="_on_captions_toggled"]
+[connection signal="toggled" from="Pause/PauseMenu/SoundCaptions" to="." method="_on_sound_captions_toggled"]
+[connection signal="toggled" from="Pause/PauseMenu/Compass" to="." method="_on_compass_toggled"]
+[connection signal="value_changed" from="Pause/PauseMenu/Sensitivity" to="." method="_on_sensitivity_value_changed"]

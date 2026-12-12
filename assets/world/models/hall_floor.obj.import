@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cf0na1iepe0e0"
+path="res://.godot/imported/hall_floor.obj-7492301aca1d1945f78d3b3d4eab2351.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hall_floor.obj-7492301aca1d1945f78d3b3d4eab2351.mesh"]
+
+source_file="res://assets/world/models/hall_floor.obj"
+dest_files=["res://.godot/imported/hall_floor.obj-7492301aca1d1945f78d3b3d4eab2351.mesh", "res://.godot/imported/hall_floor.obj-7492301aca1d1945f78d3b3d4eab2351.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

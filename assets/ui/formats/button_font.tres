@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3 uid="uid://dh5jp7fcd62yx"]
+
+[resource]
+font_names = PackedStringArray("Cascadia Code")
+subpixel_positioning = 0

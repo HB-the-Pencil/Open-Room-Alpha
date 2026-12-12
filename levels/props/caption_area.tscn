@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7bkx24yncotb"]
+
+[ext_resource type="Script" path="res://levels/props/caption_area.gd" id="1_u414o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7u2j"]
+bg_color = Color(0.376471, 0.376471, 0.376471, 0.627451)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 4
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="SystemFont" id="SystemFont_rvljv"]
+font_names = PackedStringArray("Bahnschrift")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_gm7fb"]
+line_spacing = 4.0
+font = SubResource("SystemFont_rvljv")
+font_size = 32
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vq745"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2jur"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.376471, 0, 0.627451)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2cr0"]
+material = SubResource("StandardMaterial3D_f2jur")
+
+[node name="CaptionArea" type="Area3D"]
+script = ExtResource("1_u414o")
+
+[node name="Caption" type="Label" parent="."]
+process_mode = 1
+texture_filter = 2
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.75
+anchor_right = 0.8
+anchor_bottom = 0.875
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_s7u2j")
+text = "Norman: Welcome to Gravcorp. This is some boring sample text to test the font. Pretty neat, huh. Not really. Can I fit three lines in this box? Hopefully. But that's too much text."
+label_settings = SubResource("LabelSettings_gm7fb")
+autowrap_mode = 3
+
+[node name="Timer" type="Timer" parent="Caption"]
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_vq745")
+
+[node name="DebugMesh" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_x2cr0")
+
+[node name="VoicePlayer" type="AudioStreamPlayer3D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

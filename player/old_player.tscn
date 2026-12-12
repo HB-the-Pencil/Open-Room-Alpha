@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhxc47rk8guhe"]
+
+[ext_resource type="Script" path="res://player/old_player.gd" id="1_heugg"]
+[ext_resource type="PackedScene" uid="uid://bie7om5mlbjso" path="res://player/player_ui.tscn" id="2_egl4a"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_yio04"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8ljs5"]
+radius = 0.4
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+script = ExtResource("1_heugg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_yio04")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_8ljs5")
+
+[node name="GroundCast" type="RayCast3D" parent="."]
+target_position = Vector3(0, -0.5, 0)
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="GravityUI" parent="." instance=ExtResource("2_egl4a")]
+
+[connection signal="gravity_changed" from="." to="GravityUI" method="_on_gravity_changed"]
