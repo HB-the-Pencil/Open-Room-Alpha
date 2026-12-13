@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bp06fdj5tb32v"]
+
+[ext_resource type="Script" uid="uid://oyxy55mvl3ka" path="res://player/player_v_3.gd" id="1_lel6e"]
+[ext_resource type="Material" uid="uid://coy5hc138tby0" path="res://assets/world/materials/orbit.tres" id="2_qqpxb"]
+[ext_resource type="PackedScene" uid="uid://bie7om5mlbjso" path="res://player/player_ui.tscn" id="3_fbroh"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqlqn"]
+radius = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0t5ay"]
+radius = 0.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dhlm2"]
+radius = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ui6xo"]
+material = ExtResource("2_qqpxb")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 3.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_g7bys"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orbit:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dw1rw"]
+resource_name = "loop"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orbit:mesh:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ovrc"]
+_data = {
+&"RESET": SubResource("Animation_g7bys"),
+&"loop": SubResource("Animation_dw1rw")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xs1d3"]
+radius = 0.35
+
+[node name="PlayerV3" type="CharacterBody3D" unique_id=1837401576]
+script = ExtResource("1_lel6e")
+
+[node name="PlayerGrav" type="Area3D" parent="." unique_id=1464645065]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0)
+gravity_space_override = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerGrav" unique_id=1163879156]
+shape = SubResource("CapsuleShape3D_tqlqn")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=911739338]
+mesh = SubResource("CapsuleMesh_0t5ay")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=362942619]
+shape = SubResource("CapsuleShape3D_dhlm2")
+
+[node name="Orbit" type="MeshInstance3D" parent="." unique_id=1292829949]
+mesh = SubResource("CylinderMesh_ui6xo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Orbit" unique_id=594877281]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_2ovrc")
+autoplay = &"loop"
+
+[node name="Head" type="Node3D" parent="." unique_id=2093109404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Cam" type="Node3D" parent="Head" unique_id=595516711]
+
+[node name="Camera3D" type="Camera3D" parent="Head/Cam" unique_id=145754350]
+fov = 70.0
+
+[node name="BoxRay" type="RayCast3D" parent="Head/Cam/Camera3D" unique_id=57208242]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.5)
+target_position = Vector3(0, -1.75, 0)
+
+[node name="BoxHold" type="Marker3D" parent="Head/Cam/Camera3D" unique_id=1794538017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+
+[node name="FloorCollide" type="Area3D" parent="." unique_id=257194385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCollide" unique_id=482806243]
+shape = SubResource("SphereShape3D_xs1d3")
+
+[node name="PlayerUI" parent="." unique_id=1759862932 instance=ExtResource("3_fbroh")]
+
+[node name="GravPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1604869032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1)
+
+[node name="JumpPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1715516894]
+
+[node name="LandPlayer" type="AudioStreamPlayer3D" parent="." unique_id=2060150777]
+
+[node name="GrabPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1072663658]
+
+[node name="MiscPlayer" type="AudioStreamPlayer3D" parent="." unique_id=612258323]

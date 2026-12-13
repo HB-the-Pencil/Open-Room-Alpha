@@ -10,11 +10,12 @@ var invisible = preload("res://assets/world/materials/invisible.tres")
 var arrow = preload("res://levels/props/arrow.tscn")
 var fourth_wall = preload("res://assets/world/audio/sfx/fourth_wall.mp3")
 
-var time = 0
+var time:float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     $Player.reset($SpawnPoint.position)
+    get_tree().paused = false
     
     for child in $ButtonDoors.get_children():
         child.door_open.connect(_on_door_open)
@@ -35,7 +36,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-    time += 1
+    time += delta
     if Input.is_action_just_pressed("reset"):
         $Player.reset($SpawnPoint.global_position)
         
@@ -47,12 +48,13 @@ func _process(delta: float) -> void:
     
     for child in $Paths.get_children():
         for arrow_child in child.get_children():
-            arrow_child.progress_ratio += 1 / (child.curve.get_baked_length() * 4)
+            arrow_child.progress_ratio += delta * 4 / child.curve.get_baked_length()
             if arrow_child.progress_ratio >= 1:
                 arrow_child.queue_free()
-        if time % 60 == 0:
+        if time >= 1:
             var new_arrow = arrow.instantiate()
             child.add_child(new_arrow)
+            time = 0
             continue
         
 

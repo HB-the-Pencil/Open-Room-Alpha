@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://bm680a1mcb3a3"]
+
+[ext_resource type="Script" uid="uid://dei86s0cpadcr" path="res://levels/level.gd" id="1_bwpkx"]
+[ext_resource type="PackedScene" uid="uid://b7bkx24yncotb" path="res://levels/props/caption_area.tscn" id="2_6vpeh"]
+[ext_resource type="MeshLibrary" uid="uid://3prg08jo41vi" path="res://levels/level_mesh_library.tres" id="2_e1s6n"]
+[ext_resource type="PackedScene" uid="uid://l7xfugmy7hvq" path="res://levels/props/one_way_door.tscn" id="3_ehnyp"]
+[ext_resource type="PhysicsMaterial" uid="uid://c1kaivigqirce" path="res://assets/world/materials/room_physics_material.tres" id="3_llheu"]
+[ext_resource type="PackedScene" uid="uid://cogijqvhcjeov" path="res://levels/props/button_door.tscn" id="4_mqvxg"]
+[ext_resource type="PackedScene" uid="uid://d0dib8pk71ymk" path="res://levels/props/box_spawn.tscn" id="5_bwpkx"]
+[ext_resource type="ArrayMesh" uid="uid://6em2n3bcy7tj" path="res://assets/world/models/wall.obj" id="6_e1s6n"]
+[ext_resource type="Material" uid="uid://ctu7kknlfvaw7" path="res://assets/world/materials/room_material.tres" id="7_llheu"]
+[ext_resource type="PackedScene" uid="uid://db6qxxblj5eqd" path="res://levels/props/portal.tscn" id="10_0hntn"]
+[ext_resource type="PackedScene" uid="uid://bp06fdj5tb32v" path="res://player/player_v_3.tscn" id="11_dbe7u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ymkp3"]
+size = Vector3(70, 80, 100)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_11rj2"]
+bounce = 0.2
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8u6i7"]
+custom_solver_bias = 1.0
+margin = 0.01
+points = PackedVector3Array(-3, 8, 4, -4, 8, 4, -3, 0, 4, -3, 8, -4, -4, 8, -4, -4, -8.88178e-16, 4, -3, 0, -4, -4, -8.88178e-16, -4)
+
+[sub_resource type="Curve" id="Curve_7rwym"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g8vsx"]
+curve = SubResource("Curve_7rwym")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lmgki"]
+emission_shape_offset = Vector3(-2, 4, 0)
+emission_shape = 3
+emission_box_extents = Vector3(1, 3, 3)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+scale_curve = SubResource("CurveTexture_g8vsx")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+collision_use_scale = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_o302x"]
+material = ExtResource("7_llheu")
+
+[sub_resource type="Curve3D" id="Curve3D_npuml"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 4, 8, -47, 0, 0, 0, 0, 0, 0, -17, 8, -47, 0, 0, 0, 0, 0, 0, -17, 8, -52, 0, 0, 0, 0, 0, 0, -17, 32, -52, 0, 0, 0, 0, 0, 0, -17, 32, -28, 0, 0, 0, 0, 0, 0, -17, 16, -28, 0, 0, 0, 0, 0, 0, -17, 16, -41, 0, 0, 0, 0, 0, 0, -4, 16, -41),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[node name="Level" type="Node3D" unique_id=82383868]
+script = ExtResource("1_bwpkx")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=2017049461]
+mesh_library = ExtResource("2_e1s6n")
+physics_material = ExtResource("3_llheu")
+cell_size = Vector3(8, 8, 8)
+data = {
+"cells": PackedInt32Array(0, 1, 1441801, 0, 0, 1441811, 0, 65535, 1441806, -131072, 65533, 1048593, -131072, 65532, 1441809, -65536, 65532, 1441807, -65536, 65533, 1048591, 0, 65534, 1441811, 0, 65533, 1048588, 0, 65532, 1048588, 0, 65531, 1441811, 0, 65530, 655363, 65537, 0, 655377, 131073, 0, 18, 196609, 0, 18, 262145, 0, 18, 327681, 0, 18, 393217, 0, 655370, 65536, 65530, 655363, 65535, 65530, 19, 131071, 65530, 655379, 131070, 65530, 655379, 65534, 65530, 19, 65533, 65530, 3, 131069, 65530, 1441795, 65533, 65529, 1441809, 131069, 65529, 18, 196605, 65529, 18, 262141, 65529, 1441808, 262141, 65530, 1048595, 262141, 65531, 1048595, 262141, 65532, 1048592, 196605, 65532, 18, 131069, 65532, 1048593, 131069, 65531, 1441811, 65536, 65531, 1441811, 65536, 65533, 1441811, 65536, 65534, 1441811, 65536, 65535, 1441811, 65536, 0, 3, 65536, 65532, 1441811)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="AudioCues" type="Node3D" parent="." unique_id=2013007982]
+
+[node name="Introduction" parent="AudioCues" unique_id=375615782 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 17)
+captions = Array[String](["[Unknown]: Gooooood morning, and welcome to the GravCorp family!", "[Unknown]: I am Norman, and I will be your Room Assistance Tutor For Aiding in Completion of Exercises.", "Norman: Please be advised that there will be fourth wall breaks involved in this tutorial. ", "Norman: ...", "Norman: Please use the WASD keys to move forward and continue your training."])
+timers = Array[float]([4.0, 7.0, 5.0, 2.0, 4.0])
+size = Vector3(20, 6, 12)
+
+[node name="JumpTutorial" parent="AudioCues" unique_id=1219858315 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 4)
+captions = Array[String](["Norman: Well done! Now, you may be worrying about the ledge in front of you. Don't be afraid, because I'm going to tell you how to surmount this ledge in two easy steps.", "Norman: First, approach the ledge with confidence. Remember, it's more scared of you than you are of it.", "Norman: Second, press the spacebar to propel yourself into the air (this is what the common person might call \"jumping\").", "Norman: That's all there is to it. I hope you remember everything, because you'll have to jump a few times up here."])
+timers = Array[float]([8.0, 6.0, 6.0, 5.0])
+exit_captions = Array[String](["Norman: You mean to say you've done this before? Go ahead, then; I'll just sit here and watch."])
+exit_timers = Array[float]([5.0])
+size = Vector3(6, 6, 12)
+
+[node name="GravityTutorial$R" parent="AudioCues" unique_id=1205483744 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, -12)
+captions = Array[String](["Norman: Brilliant! Now, take a look at this gap here. Bit too far to jump, isn’t it? You can certainly try, but no promises that you’ll survive.", "Norman: You may think this gap is impossible to cross, but it is not! Use your mouse to look straight at the opposite side of the gap, then look straight up. You'll see a glowing indicator appear. When this indicator appears, simply press E and let gravity do the rest!"])
+timers = Array[float]([7.0, 14.0])
+size = Vector3(6, 6, 6)
+remove_cue = "ImpatientGravityTutorial"
+
+[node name="ImpatientGravityTutorial" parent="AudioCues" unique_id=1053014445 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -5, -24)
+captions = Array[String](["Norman: Seriously? I told you not to jump...", "Norman: As I was saying, this gap is not impossible to cross. Use your mouse to look straight at the opposite side of the gap, then look straight up. You'll see a glowing indicator appear. When this indicator appears, simply press E and let gravity do the rest!"])
+timers = Array[float]([3.0, 14.0])
+size = Vector3(6, 12, 14)
+
+[node name="ExplorationIntro" parent="AudioCues" unique_id=1068824323 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, -44)
+captions = Array[String](["Norman: There you have it! You've just changed gravity!", "Norman: Whenever you look up and press E while standing on the ground, your gravity turns so that the wall you're looking at becomes the wall in front of you.", "Norman: Go ahead and play with the gravity in this section. When you're ready, follow the path to the next area."])
+timers = Array[float]([3.0, 7.0, 5.0])
+size = Vector3(6, 6, 6)
+
+[node name="BoxTutorial" parent="AudioCues" unique_id=1701328075 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 16, -37)
+captions = Array[String](["Norman: See that box in front of you? Try picking it up.", "Norman: Look at the box and press the left mouse button. While you're holding a box, you can't change your gravity.", "Norman: Use the left mouse button to set a box down and use the right mouse button to throw it. Try placing the box on the floor sensor over there."])
+timers = Array[float]([2.0, 5.0, 6.0])
+exit_captions = Array[String](["Norman: Or just go right ahead and skip the tutorial, that's cool too."])
+exit_timers = Array[float]([3.0])
+size = Vector3(6, 6, 20)
+
+[node name="Exit" parent="AudioCues" unique_id=62829382 instance=ExtResource("2_6vpeh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 16, -8)
+captions = Array[String](["Norman: Every sensor you find will be linked to a door with a matching color label.", "Norman: If you ever get stuck and cannot find the box you need, go over to the glowing rings on the box pedestal. Press E to restore the box to its former glory.", "Norman: Be aware that picking up a box changes its gravity to match yours. This means that you can grab a box from the ceiling to take it with you!", "Norman: A final note: if you yourself ever get stuck, press R to reset your position to the beginning of the level.", "Norman: At the end of every level is a portal that will take you to the next level. Proceed to the portal now."])
+timers = Array[float]([4.0, 8.0, 7.0, 6.0, 6.0])
+size = Vector3(6, 6, 14)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=2102683039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6, 18)
+
+[node name="Killbox" type="Area3D" parent="." unique_id=794386247]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Killbox" unique_id=119231440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56711, 19.0072, -16.0373)
+shape = SubResource("BoxShape3D_ymkp3")
+
+[node name="OneWayDoors" type="Node3D" parent="." unique_id=729555253]
+
+[node name="Beginning" parent="OneWayDoors" unique_id=208544612 instance=ExtResource("3_ehnyp")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4, 5, -42)
+
+[node name="BoxArea" parent="OneWayDoors" unique_id=490649393 instance=ExtResource("3_ehnyp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, -44)
+
+[node name="ButtonDoors" type="Node3D" parent="." unique_id=2083292441]
+
+[node name="BoxTutorial" parent="ButtonDoors" unique_id=503028214 instance=ExtResource("4_mqvxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 13, -20)
+
+[node name="DoorPos" parent="ButtonDoors/BoxTutorial" index="1"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 2)
+
+[node name="Door" parent="ButtonDoors/BoxTutorial/DoorPos" index="0"]
+surface_material_override/0 = null
+
+[node name="BoxSpawns" type="Node3D" parent="." unique_id=1008434840]
+
+[node name="BoxTutorial" parent="BoxSpawns" unique_id=667550026 instance=ExtResource("5_bwpkx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 13, -32)
+
+[node name="EnforcedGravityZones" type="Node3D" parent="." unique_id=1351966082]
+
+[node name="DeathZones" type="Node3D" parent="." unique_id=726523837]
+
+[node name="FourthWall" type="MeshInstance3D" parent="." unique_id=419943886]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4, 4, 8)
+mesh = ExtResource("6_e1s6n")
+surface_material_override/0 = ExtResource("7_llheu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FourthWall" unique_id=66441027]
+physics_material_override = SubResource("PhysicsMaterial_11rj2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FourthWall/StaticBody3D" unique_id=1693025632]
+shape = SubResource("ConvexPolygonShape3D_8u6i7")
+
+[node name="Particles" type="GPUParticles3D" parent="FourthWall" unique_id=24114995]
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 1.0
+process_material = SubResource("ParticleProcessMaterial_lmgki")
+draw_pass_1 = SubResource("BoxMesh_o302x")
+
+[node name="Paths" type="Node3D" parent="." unique_id=1114717991]
+
+[node name="ExplorationArea" type="Path3D" parent="Paths" unique_id=1216232781]
+curve = SubResource("Curve3D_npuml")
+
+[node name="Portal" parent="." unique_id=1868695320 instance=ExtResource("10_0hntn")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 12, 50, 1)
+
+[node name="Player" parent="." unique_id=1837401576 instance=ExtResource("11_dbe7u")]
+
+[connection signal="body_exited" from="Killbox" to="." method="_on_killbox_body_exited"]
+
+[editable path="ButtonDoors/BoxTutorial"]
